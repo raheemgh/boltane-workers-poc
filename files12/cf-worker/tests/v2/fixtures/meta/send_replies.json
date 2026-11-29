@@ -1,0 +1,62 @@
+{
+  "_source": "Meta for Developers, WhatsApp Business Platform: error codes page (updated 2026-06-18), typing indicators page (updated 2026-06-17), business-scoped user IDs page (send reply shapes, error 131062), prepaid billing page (131042), throughput page (131057). Titles cross-checked on 360dialog, Sleekflow, EngageLab and AiSensy docs.",
+  "_fetched": "2026-11-28",
+  "_note": "The 130429 example and the three success shapes are the documented ones. The other error bodies are built from the same documented shape (message, type, code, error_data, error_subcode, fbtrace_id) by the test. HTTP statuses are test assumptions except 131000 (500, per 360dialog docs): a known code must classify the same whatever the status.",
+  "success": {
+    "text_to_phone": {
+      "status": 200,
+      "body": {
+        "messaging_product": "whatsapp",
+        "contacts": [{"input": "+16505551234", "wa_id": "16505551234"}],
+        "messages": [{"id": "wamid.HBgLMTY0NjcwNDM1OTUVAgARGBI1RjQyNUE3NEYxMzAzMzQ5MkEA"}]
+      }
+    },
+    "text_to_bsuid": {
+      "status": 200,
+      "body": {
+        "messaging_product": "whatsapp",
+        "contacts": [{"input": "US.13491208655302741918", "user_id": "US.13491208655302741918"}],
+        "messages": [{"id": "wamid.HBgLMTY0NjcwNDM1OTUVAgARGBI1RjQyNUE3NEYxMzAzMzQ5MkEA"}]
+      }
+    },
+    "read_typing": {"status": 200, "body": {"success": true}}
+  },
+  "rate_limit_example": {
+    "status": 400,
+    "body": {
+      "error": {
+        "message": "(#130429) Rate limit hit",
+        "type": "OAuthException",
+        "code": 130429,
+        "error_data": {"messaging_product": "whatsapp", "details": "Cloud API message throughput has been reached."},
+        "error_subcode": 2494055,
+        "fbtrace_id": "Az8or2yhqkZfEZ-_4Qn_Bam"
+      }
+    }
+  },
+  "errors": [
+    {"class": "META_AUTH", "code": 190, "status": 400, "origin": "card", "title": "Access token has expired or is invalid"},
+    {"class": "META_AUTH", "code": 0, "status": 401, "origin": "docs", "title": "AuthException: cannot authenticate the app user"},
+    {"class": "META_AUTH", "code": 3, "status": 400, "origin": "docs", "title": "API method: capability or permission problem"},
+    {"class": "META_AUTH", "code": 10, "status": 403, "origin": "docs", "title": "Permission denied"},
+    {"class": "META_AUTH", "code": 104, "status": 400, "origin": "docs", "title": "An access token is required"},
+    {"class": "META_AUTH", "code": 200, "status": 403, "origin": "docs", "title": "API permission (200-299)"},
+    {"class": "META_AUTH", "code": 299, "status": 403, "origin": "docs", "title": "API permission (200-299)"},
+    {"class": "META_AUTH", "code": 131005, "status": 403, "origin": "docs", "title": "Access denied"},
+    {"class": "META_WINDOW_CLOSED", "code": 131047, "status": 400, "origin": "card", "title": "Re-engagement message: more than 24 hours passed"},
+    {"class": "META_PERMANENT", "code": 100, "status": 400, "origin": "card", "title": "Invalid parameter"},
+    {"class": "META_PERMANENT", "code": 131026, "status": 400, "origin": "card", "title": "Message undeliverable"},
+    {"class": "META_PERMANENT", "code": 131030, "status": 400, "origin": "card", "title": "Recipient phone number not in allowed list"},
+    {"class": "META_TEMPORARY", "code": 130429, "status": 400, "origin": "card", "title": "Rate limit hit: Cloud API throughput reached"},
+    {"class": "META_TEMPORARY", "code": 131056, "status": 400, "origin": "card", "title": "Pair rate limit hit: too many messages to the same user"},
+    {"class": "META_TEMPORARY", "code": 131000, "status": 500, "origin": "card", "title": "Something went wrong"},
+    {"class": "META_TEMPORARY", "code": 4, "status": 400, "origin": "docs", "title": "API too many calls"},
+    {"class": "META_TEMPORARY", "code": 80007, "status": 400, "origin": "docs", "title": "Rate limit issues"},
+    {"class": "META_TEMPORARY", "code": 131016, "status": 500, "origin": "docs", "title": "Service unavailable"},
+    {"class": "META_TEMPORARY", "code": 131057, "status": 500, "origin": "docs", "title": "Account in maintenance mode (throughput upgrade, up to a minute)"},
+    {"class": "META_PAYMENT", "code": 131042, "status": 400, "origin": "card", "title": "Business eligibility payment issue"},
+    {"class": "META_OPTOUT", "code": 131050, "status": 400, "origin": "card", "title": "User stopped marketing messages"},
+    {"class": "META_UNSUPPORTED", "code": 131051, "status": 400, "origin": "card", "title": "Unsupported message type"},
+    {"class": "META_BSUID", "code": 131062, "status": 400, "origin": "card", "title": "Business-scoped User ID (BSUID) recipients are not supported for this message"}
+  ]
+}

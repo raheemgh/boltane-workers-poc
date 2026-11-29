@@ -29,7 +29,7 @@
 | الملف في Knowledge | موضعه في المستودع (`cf-worker/`) | بايت | ملاحظة |
 |---|---|---|---|
 | `cfw_routers_webhook.py` | `src/app/routers/webhook.py` | 19,367 | مجمّد؛ نقطة اختيار V1/V2 (مرحلة V2-08) |
-| `cfw_services_ai_client.py` | `src/app/services/ai_client.py` | 20,384 | مرجع لـ V2-03 |
+| `cfw_services_ai_client.py` | `src/app/services/ai_client.py` | 20,384 | مرجع لـ V2-03B |
 | `cfw_services_supabase_client.py` | `src/app/services/supabase_client.py` | 12,621 | **استبدله بنسخة المستودع الحالية** (نسخة Knowledge قديمة: تستعمل `supabase`، والمستودع يستعمل `postgrest`) |
 | `cfw_config.py` | `src/app/config.py` | 7,755 | |
 | `cfw_services_pii_masking.py` | `src/app/services/pii_masking.py` | 8,380 | |
@@ -72,7 +72,8 @@
 | V2-00 | لا شيء (عمل يدوي) | تنفيذ هذا التخفيف |
 | V2-01 | `tooling/local-test-support/memory_supabase.py` · `test_stage2_supabase_real.py` · الملفات الناقصة 1 و3 أعلاه | نمط المحاكي الداخلي وسكربت اختبار قاعدة حقيقية |
 | V2-02 | `test_stage6_meta_sim.py` | بنّاؤو حمولات Meta وأسلوب السيناريوهات |
-| V2-03 | `test_stage4_offline.py` · `probe_stage4_tokens.py` | تمثيل البث المتدفق ونمط المسبار |
+| V2-03A | `src/app/v2/core/errors.py` و`src/app/v2/core/flags.py` و`src/app/v2/adapters/supabase_rest.py` مع اختبارات الثلاثة · `docs/stages/V2-02B.md` · `tooling/installers/build_installer.py` و`installer_template.py` | رموز الأخطاء وسجل الأعلام ونمط المحوّل والمثبّت |
+| V2-03B | `test_stage4_offline.py` · `probe_stage4_tokens.py` · `src/app/services/ai_client.py` · `src/app/services/pii_masking.py` · `docs/stages/V2-03A.md` · `docs/reference/v2-audit-flaws-and-speed.md` · `errors.py` و`flags.py` ومثبّتا المراحل (إن لم تكن في Knowledge) | تمثيل البث المتدفق ونمط المسبار، مرجع V1 للـLLM وقناع PII، وتوزيع معرّفات العيوب بين 03A و03B |
 | V2-04 | (يكفي Knowledge) | |
 | V2-05 | `test_stage5_firewall.py` · `tooling/local-test-support/memory_supabase.py` | جدار الاستخدام والمحاكي |
 | V2-06 | نفسها كـ V2-05 | |
