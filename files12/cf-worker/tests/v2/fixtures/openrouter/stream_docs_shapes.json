@@ -1,0 +1,56 @@
+{
+ "_meta": {
+  "source": "OpenRouter docs: https://openrouter.ai/docs/api/reference/streaming (final usage chunk, mid-stream errors) and https://openrouter.ai/docs/cookbook/administration/usage-accounting (usage object)",
+  "fetched": "2026-11-30",
+  "note": "The shapes follow the docs; every id, number and text is invented. Nothing here was captured from a live call. The L4 probe (tests/v2/llm/probe_llm_live.py) writes real captures; replace these lines with them when they exist."
+ },
+ "usage_chunk_with_choice": [
+  ": OPENROUTER PROCESSING",
+  "",
+  "data: {\"id\":\"gen-1764500000-AbCdEfGhIjKlMnOp\",\"object\":\"chat.completion.chunk\",\"created\":1764500000,\"model\":\"deepseek/deepseek-v4-flash\",\"provider\":\"DeepInfra\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"أهلاً\"},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+  "",
+  "data: {\"id\":\"gen-1764500000-AbCdEfGhIjKlMnOp\",\"object\":\"chat.completion.chunk\",\"created\":1764500000,\"model\":\"deepseek/deepseek-v4-flash\",\"provider\":\"DeepInfra\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\" بك\"},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+  "",
+  "data: {\"id\":\"gen-1764500000-AbCdEfGhIjKlMnOp\",\"object\":\"chat.completion.chunk\",\"created\":1764500000,\"model\":\"deepseek/deepseek-v4-flash\",\"provider\":\"DeepInfra\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"},\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\"}]}",
+  "",
+  "data: {\"id\":\"gen-1764500000-AbCdEfGhIjKlMnOp\",\"object\":\"chat.completion.chunk\",\"created\":1764500000,\"model\":\"deepseek/deepseek-v4-flash\",\"provider\":\"DeepInfra\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"},\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":412,\"completion_tokens\":96,\"total_tokens\":508,\"cost\":0.0001294,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0.0001294}}}",
+  "",
+  "data: [DONE]",
+  ""
+ ],
+ "usage_chunk_empty_choices": [
+  ": OPENROUTER PROCESSING",
+  "",
+  "data: {\"id\":\"gen-1764500000-AbCdEfGhIjKlMnOp\",\"object\":\"chat.completion.chunk\",\"created\":1764500000,\"model\":\"deepseek/deepseek-v4-flash\",\"provider\":\"DeepInfra\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"أهلاً بك\"},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+  "",
+  "data: {\"id\":\"gen-1764500000-AbCdEfGhIjKlMnOp\",\"object\":\"chat.completion.chunk\",\"created\":1764500000,\"model\":\"deepseek/deepseek-v4-flash\",\"provider\":\"DeepInfra\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"},\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\"}]}",
+  "",
+  "data: {\"id\":\"gen-1764500000-AbCdEfGhIjKlMnOp\",\"object\":\"chat.completion.chunk\",\"created\":1764500000,\"model\":\"deepseek/deepseek-v4-flash\",\"provider\":\"DeepInfra\",\"choices\":[],\"usage\":{\"prompt_tokens\":412,\"completion_tokens\":96,\"total_tokens\":508,\"cost\":0.0001294,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0.0001294}}}",
+  "",
+  "data: [DONE]",
+  ""
+ ],
+ "midstream_error_string_code": [
+  ": OPENROUTER PROCESSING",
+  "",
+  "data: {\"id\":\"cmpl-abc123\",\"object\":\"chat.completion.chunk\",\"created\":1764500000,\"model\":\"deepseek/deepseek-v4-flash\",\"provider\":\"DeepInfra\",\"error\":{\"code\":\"server_error\",\"message\":\"Provider disconnected unexpectedly\"},\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\"},\"finish_reason\":\"error\"}]}",
+  ""
+ ],
+ "midstream_error_numeric_code": [
+  ": OPENROUTER PROCESSING",
+  "",
+  "data: {\"id\":\"gen-1764500000-AbCdEfGhIjKlMnOp\",\"object\":\"chat.completion.chunk\",\"created\":1764500000,\"model\":\"deepseek/deepseek-v4-flash\",\"provider\":\"DeepInfra\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"نص جزئي\"},\"finish_reason\":null,\"native_finish_reason\":null}]}",
+  "",
+  "data: {\"id\":\"cmpl-abc123\",\"object\":\"chat.completion.chunk\",\"created\":1764500000,\"model\":\"deepseek/deepseek-v4-flash\",\"provider\":\"DeepInfra\",\"error\":{\"code\":502,\"message\":\"Provider disconnected unexpectedly\"},\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\"},\"finish_reason\":\"error\"}]}",
+  ""
+ ],
+ "http_error_body": {
+  "error": {
+   "code": 402,
+   "message": "Insufficient credits",
+   "metadata": {
+    "error_type": "insufficient_credits"
+   }
+  }
+ }
+}
