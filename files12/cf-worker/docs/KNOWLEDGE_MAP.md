@@ -7,13 +7,14 @@
 | 00-file-map.md | docs/00-file-map.md | b96f7010c8fc |
 | AGENTS.md | AGENTS.md | b4bd86b2cb50 |
 | ARCHITECTURE.md | docs/ARCHITECTURE.md | acee29305533 |
-| INDEX.md | docs/INDEX.md | a97e8782fad2 |
+| INDEX.md | docs/INDEX.md | 1904ac8c47c1 |
 | V2-00B.md | docs/stages/V2-00B.md | 6b60b454bcc0 |
 | V2-01.md | docs/stages/V2-01.md | 382ee1325ad6 |
 | V2-02A.md | docs/stages/V2-02A.md | 06ea5f452be1 |
 | V2-02B.md | docs/stages/V2-02B.md | 2fc50b6ddaaf |
 | V2-03A.md | docs/stages/V2-03A.md | 5cbb52f1a374 |
 | V2-03B.md | docs/stages/V2-03B.md | 8e4757923fa3 |
+| V2-04A.md | docs/stages/V2-04A.md | 5b5e0d49584b |
 | adr-0001-strangler.md | docs/adr/adr-0001-strangler.md | 315fad822395 |
 | adr-0002-flags.md | docs/adr/adr-0002-flags.md | e84864f12686 |
 | adr-0003-database.md | docs/adr/adr-0003-database.md | 6e8ddb85c192 |
@@ -24,6 +25,7 @@
 | adr-0008-ordering-and-timeouts.md | docs/adr/adr-0008-ordering-and-timeouts.md | 73c6d7b9239e |
 | adr-0009-no-import-time-effects.md | docs/adr/adr-0009-no-import-time-effects.md | 3064111c48b1 |
 | adr-0010-inbound-contract.md | docs/adr/adr-0010-inbound-contract.md | 175324299d2f |
+| adr-0011-response-layer.md | docs/adr/adr-0011-response-layer.md | a41a7757d2b2 |
 | cfw_config.py | src/app/config.py | d6629860062c |
 | cfw_entry.py | src/entry.py | d2f7b6f72b56 |
 | cfw_main.py | src/app/main.py | 0a885649a8e9 |
@@ -77,6 +79,12 @@
 | test_v2_ports__db.py | tests/v2/ports/test_db.py | 5d90fc9aff2d |
 | test_v2_ports__http.py | tests/v2/ports/test_http.py | 88d2eb312d06 |
 | test_v2_ports__http_stream.py | tests/v2/ports/test_http_stream.py | 875352e2ab56 |
+| test_v2_response__formatting.py | tests/v2/response/test_formatting.py | 7d354c3ede4f |
+| test_v2_response__language.py | tests/v2/response/test_language.py | 9289a1e010fa |
+| test_v2_response__limits.py | tests/v2/response/test_limits.py | 9167650cac86 |
+| test_v2_response__messages.py | tests/v2/response/test_messages.py | c4edc765ef6f |
+| test_v2_response__non_text.py | tests/v2/response/test_non_text.py | 472470f85cad |
+| test_v2_response__trimming.py | tests/v2/response/test_trimming.py | 6c32b8f87ea5 |
 | test_v2_schema__inbox_real.py | tests/v2/schema/test_inbox_real.py | 365d73f81107 |
 | test_v2_schema__inbox_sql_static.py | tests/v2/schema/test_inbox_sql_static.py | 2bf672c24eec |
 | test_v2_schema__schema_contract_real.py | tests/v2/schema/test_schema_contract_real.py | c870e44e6890 |
@@ -120,6 +128,12 @@
 | v2_ports__db.py | src/app/v2/ports/db.py | d0419598b115 |
 | v2_ports__http.py | src/app/v2/ports/http.py | bc73a72e51a6 |
 | v2_ports__http_stream.py | src/app/v2/ports/http_stream.py | e0ac5a4b795f |
+| v2_response__formatting.py | src/app/v2/response/formatting.py | aa7898537c4c |
+| v2_response__language.py | src/app/v2/response/language.py | e7d18b6a1a62 |
+| v2_response__limits.py | src/app/v2/response/limits.py | 50496c3fd5c7 |
+| v2_response__messages.py | src/app/v2/response/messages.py | 304636d27f2f |
+| v2_response__non_text.py | src/app/v2/response/non_text.py | 56c3f5334c8e |
+| v2_response__trimming.py | src/app/v2/response/trimming.py | 93760b9c3295 |
 | v2_sql__001_core_schema.sql | sql/migrations/001_core_schema.sql | be1afbb2f91f |
 | v2_sql__002_inbox_functions.sql | sql/migrations/002_inbox_functions.sql | 7d73a88edc23 |
 | v2_sql__rollback__001_core_schema.sql | sql/rollbacks/001_core_schema.sql | 427abd98b093 |
@@ -145,6 +159,7 @@
 | v2_tooling__install_v2_03b.py | tooling/installers/install_v2_03b.py | 2fdb2ede423d |
 | v2_tooling__install_v2_03b_fix1.py | tooling/installers/install_v2_03b_fix1.py | 85d9a7d269c6 |
 | v2_tooling__install_v2_03b_fix2.py | tooling/installers/install_v2_03b_fix2.py | 8cf4496a0510 |
+| v2_tooling__install_v2_04a.py | tooling/installers/install_v2_04a.py | a4ffea8f5825 |
 | v2_tooling__installer_template.py | tooling/installers/installer_template.py | 806068333db3 |
 | v2_tooling__v2_inbox_model.py | tooling/local-test-support/v2_inbox_model.py | 858419176aeb |
 | v2_tooling__v2_llm_fakes.py | tooling/local-test-support/v2_llm_fakes.py | 452e6fa9ae64 |
